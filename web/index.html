@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f8f9f7">
+  <title>Codex · 手机对话</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/ui.css?v=model1">
+  <script defer src="/rich.js?v=math1"></script>
+  <script defer src="/ui.js?v=model1"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="icons">
+  <symbol id="mark" viewBox="0 0 32 32"><path d="m10 8-7 8 7 8m12-16 7 8-7 8M19 5l-6 22"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="exit" viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 2 8M12 7v6l3 2"/></symbol>
+</svg>
+<section id="login">
+ <form id="pair">
+   <div class="logo"><svg><use href="#mark"/></svg></div>
+   <h1>连接 Codex</h1>
+   <p>在服务器的 SSH 终端运行 <code>~/codex-web</code>，输入终端显示的 8 位配对码。</p>
+   <label for="code">一次性配对码</label>
+   <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}" placeholder="00000000" required>
+   <button id="connect" class="primary">连接并开始对话</button>
+   <div id="error" role="alert"></div>
+   <small>配对后可访问本机 Codex 历史，请只在自己的设备上使用。</small>
+ </form>
+</section>
+<main id="chat" hidden>
+ <header><div class="row">
+   <div class="logo"><svg><use href="#mark"/></svg></div>
+   <div class="identity"><b id="title">Codex</b><span id="state" role="status">连接中</span></div>
+   <button id="history" aria-label="历史对话"><svg><use href="#clock"/></svg>历史</button>
+   <button id="new" aria-label="新对话" title="新对话"><svg><use href="#plus"/></svg></button>
+   <button id="logout" aria-label="退出配对" title="退出配对"><svg><use href="#exit"/></svg></button>
+ </div>
+ <div id="modelInfo" class="content" hidden>
+   <button id="modelLine" type="button" aria-expanded="false" aria-controls="modelNote">
+     <span><span id="modelSource">默认模型</span> <b id="modelName"></b></span>
+     <span>推理强度 <b id="modelEffort"></b></span>
+   </button>
+   <div id="modelRoute" hidden></div>
+   <div id="modelNote" hidden></div>
+ </div>
+ </header>
+ <div id="recovery" hidden>
+  <div class="content">
+   <span role="status">正在自动重连，请检查 SSH 端口转发。</span>
+   <button id="reconnect" type="button">立即重连</button>
+  </div>
+ </div>
+ <div id="threadInfo" hidden><div class="content">
+   <span id="workspace"></span><button id="refresh">刷新</button>
+ </div></div>
+ <section id="scroll">
+  <div class="content">
+   <button id="earlier" hidden>加载更早的消息</button>
+   <div id="empty">
+    <div class="hint" id="projectName">当前项目</div>
+    <h2>想先看看什么？</h2>
+    <p>这里是临时对话。点右上角「历史」，可以继续 VS Code 和终端里的对话。</p>
+    <button>了解项目结构</button>
+    <button>查看服务器资源</button>
+    <button>试试选择题</button>
+   </div>
+   <div id="messages" role="log"></div>
+   <div id="actions"></div>
+   <div id="questions" aria-label="待回答的问题"></div>
+   <div id="progress" hidden><span class="dot"></span><span id="activity"></span></div>
+  </div>
+ </section>
+ <footer><div class="content">
+   <div id="alert" role="alert"></div>
+   <div id="readOnly" hidden><span id="reason"></span><button id="fork" hidden>新建分支</button></div>
+   <form id="composer">
+    <button id="questionJump" type="button" hidden>查看待回答的问题 ↑</button>
+    <textarea id="text" aria-label="给 Codex 发消息" rows="1" maxlength="12000" placeholder="给 Codex 发消息…"></textarea>
+    <button id="send" class="primary" aria-label="发送"><svg><use href="#up"/></svg></button>
+    <button id="stop" type="button" aria-label="停止" hidden><span></span></button>
+   </form>
+   <div class="meta" id="meta">临时对话 · 网页服务停止后清空</div>
+ </div></footer>
+</main>
+<dialog id="drawer" aria-labelledby="historyLabel">
+ <div class="shelf">
+  <div class="shelfHeader">
+   <h2 id="historyLabel">历史对话</h2>
+   <button id="dismiss" aria-label="关闭历史对话" autofocus>关闭</button>
+  </div>
+  <form id="finder">
+   <input id="query" type="search" placeholder="搜索对话标题" aria-label="搜索对话标题" maxlength="240" autocomplete="off">
+   <button>搜索</button>
+  </form>
+  <button id="temporary">返回网页临时对话</button>
+  <div id="historyHint" role="status"></div>
+  <div id="threads"></div>
+  <button id="more" hidden>加载更多对话</button>
+ </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="plotTitle">
+ <div class="viewerTop">
+  <strong id="plotTitle"></strong>
+  <button id="zoomImage">放大</button>
+  <button id="closeImage">关闭</button>
+ </div>
+ <div id="canvas"><img alt=""></div>
+</dialog>
+</body>
+</html>
