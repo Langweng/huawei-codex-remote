@@ -3,11 +3,16 @@
 在手机浏览器里用中文操作 Linux 服务器上的 Codex。手机用 SSH 建立本地转发，服务器运行聊天网页。无需 Google Play、ChatGPT App 或公网网页端口。
 
 <p align="center">
-  <img src="docs/assets/chat.png" width="42%" alt="手机聊天页显示模型、推理强度、公式和对比表格">
-  <img src="docs/assets/question.png" width="42%" alt="手机端 Codex 提问卡片，可点选或自己填写">
+  <a href="docs/posters/01-connect.png"><img src="docs/posters/thumbs/01-connect.jpg" width="19%" alt="01 配对连接，用中文查询 GPU 和显存"></a>
+  <a href="docs/posters/02-history.png"><img src="docs/posters/thumbs/02-history.jpg" width="19%" alt="02 搜索并接续 VS Code 和终端对话"></a>
+  <a href="docs/posters/03-analysis.png"><img src="docs/posters/thumbs/03-analysis.jpg" width="19%" alt="03 放大训练曲线，查看表格和公式"></a>
+  <a href="docs/posters/04-decisions.png"><img src="docs/posters/thumbs/04-decisions.jpg" width="19%" alt="04 点选或填写答案，单独审批命令"></a>
+  <a href="docs/posters/05-reconnect.png"><img src="docs/posters/thumbs/05-reconnect.jpg" width="19%" alt="05 断线后保留草稿，重连同步进度"></a>
 </p>
 
-*上图由本仓库的网页和模拟数据生成。项目独立维护，与华为、OpenAI、MangoSSH 无隶属关系。*
+**[逐张浏览 5 张功能海报](docs/posters/README.md)** · 点击上方缩略图查看高清原图 · [聊天截图](docs/assets/chat.png) · [提问卡片](docs/assets/question.png)
+
+*界面截图来自本项目网页，使用模拟数据。项目独立维护，与华为、OpenAI、MangoSSH 无隶属关系。*
 
 **有服务器上的 Agent？复制下面这段。** 手动安装请看[三步连接](#三步连接)。已装好服务就直接看[华为手机操作图文与故障排查](docs/HUAWEI.md)。
 
